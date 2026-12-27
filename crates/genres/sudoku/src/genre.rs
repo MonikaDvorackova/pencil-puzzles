@@ -81,6 +81,9 @@ impl Genre for Sudoku {
     fn rate_with_steps(puzzle: &Puzzle, budget: &Budget) -> Result<(Rating, Vec<Step>), RateError> {
         rate_with_steps(puzzle, budget)
     }
+    fn supports(params: &Params, difficulty: Option<Difficulty>) -> bool {
+        crate::generate::unsupported(params.shape, difficulty).is_none()
+    }
     fn generate(
         params: &Params,
         difficulty: Option<Difficulty>,
@@ -112,6 +115,13 @@ impl Genre for Sudoku {
     }
     fn hint(puzzle: &Puzzle, answer: &Answer, budget: &Budget) -> Result<Hint, HintError> {
         hint(puzzle, answer, budget)
+    }
+    fn hint_steps(
+        puzzle: &Puzzle,
+        answer: &Answer,
+        budget: &Budget,
+    ) -> Result<Vec<HintStep>, HintError> {
+        hint_steps(puzzle, answer, budget)
     }
     fn view(puzzle: &Puzzle, answer: Option<&Answer>) -> View {
         let shape = puzzle.shape();

@@ -57,7 +57,8 @@ required. To add a genre, see [Adding a genre](#adding-a-genre).
   such as Hashi's R3 over completions that keep R1 and R2.
 - **P9. Steps and hints.** The rater lists its steps and, given a partial
   answer that agrees with the solution, returns the next skill step after
-  bookkeeping ([L19](difficulty.md#rating-results)). Hints come from the
+  bookkeeping ([L19](difficulty.md#rating-results)). It can also return the
+  steps up to the next value the player can mark. Hints come from the
   techniques alone and do not use the solution.
 - **P10. View.** A function from a puzzle and an answer to a view (I4).
 
@@ -260,7 +261,7 @@ check.
 - **K1. Names.** Each genre's typed API uses `Shape`, `Params`, `Puzzle`,
   `Answer` (also for solutions), `Solutions`, `Rating`, `GenerateOptions`,
   `Generated`, `Violation`, and the functions `solve`, `rate`, `generate`,
-  `check`, `hint`.
+  `check`, `hint`, `hint_steps`.
 - **K2. Types.** Public enums and structs that may grow are
   `#[non_exhaustive]`. Errors implement `std::error::Error`.
 - **K3. Lints.** `#![forbid(unsafe_code)]`, `#![warn(missing_docs)]`,
@@ -335,7 +336,8 @@ See [the framework design](design/framework.md).
 8. Implement the builder and edit moves on the shared generator loop
    (P7, T3, T4).
 9. Add the corpus (C1-C4, T7) and record the benchmark (B1-B4).
-10. Register the genre (I1) and add a line to `CHANGELOG.md`.
+10. Register the genre (I1), write a sentence for the game and for
+    each technique in `web/src/hints.js` and add a line to `CHANGELOG.md`.
 
 ## Changing these guidelines
 
