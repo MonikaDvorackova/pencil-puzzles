@@ -88,6 +88,13 @@ class PackageTests(unittest.TestCase):
         self.assertEqual({v.rule for v in pp.check(puzzle, wrong)}, {1})
         big = pp.Puzzle.from_id("fillomino:1x10:-10i")
         self.assertEqual(pp.solve(big).cells, ((10,) * 10,))
+        tall = pp.Puzzle.from_id("fillomino:10x1:-10i")
+        self.assertEqual(tall.clues, ((10,),) + ((0,),) * 9)
+        solution = pp.solve(tall)
+        self.assertEqual(solution.cells, ((10,),) * 10)
+        self.assertEqual(pp.check(tall, solution), [])
+        clues = pp.Puzzle.from_id("nurikabe:10x1:10,.,.,.,.,.,.,.,.,.").clues
+        self.assertEqual(clues, ((10,),) + ((0,),) * 9)
 
     def test_hashi_bridges_steps_and_finished_checks(self):
         puzzle = pp.Puzzle.from_text("genre: hashi\ngrid:\n2.2\n...\n1.1")
@@ -236,6 +243,8 @@ class PackageTests(unittest.TestCase):
             pp.solve(pp.Puzzle.from_id("sudoku:4x4:11.............."))
         with self.assertRaises(pp.ParseError):
             pp.Puzzle.from_id("sudoku:4x4:not-a-grid")
+        with self.assertRaisesRegex(pp.ParseError, "character 20:"):
+            pp.Puzzle.from_id("number-place:4x4:12x4............")
 
     def test_precancelled_and_live_cancellation(self):
         token = pp.CancellationToken()
