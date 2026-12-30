@@ -115,6 +115,16 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(pp.ParseError):
             pp.check(puzzle, pp.Solution("hashi", ((2, ".", 2), (".", ".", "."), (1, ".", 1))))
 
+    def test_kakurasu_clues_marks_and_row_rule(self):
+        puzzle = pp.Puzzle.from_id("kakurasu:3x3:3.3.4/6.3.3")
+        self.assertIsInstance(puzzle, pp.KakurasuPuzzle)
+        self.assertEqual(puzzle.clues, pp.KakurasuClues((3, 3, 4), (6, 3, 3)))
+        S, U = pp.Mark.SHADED, pp.Mark.UNSHADED
+        self.assertEqual(pp.solve(puzzle).cells, ((S, S, U), (S, S, U), (S, U, S)))
+        self.assertIsNotNone(pp.hint(puzzle))
+        wrong = pp.Solution("kakurasu", ((S, S, S), (S, S, S), (S, U, U)))
+        self.assertEqual({v.rule for v in pp.check(puzzle, wrong)}, {1})
+
     def test_hitori_numbers_and_marks(self):
         puzzle = pp.Puzzle.from_text("genre: hitori\ngrid:\n11\n12")
         self.assertIsInstance(puzzle, pp.HitoriPuzzle)
