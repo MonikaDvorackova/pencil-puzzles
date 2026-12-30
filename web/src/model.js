@@ -24,7 +24,10 @@ export class History {
   undo() { if (!this.past.length) return false; this.future.push([this.values, this.notes]); [this.values, this.notes] = this.past.pop(); return true; }
   redo() { if (!this.future.length) return false; this.past.push([this.values, this.notes]); [this.values, this.notes] = this.future.pop(); return true; }
   /** The most recent `limit` undo and redo steps, for saving. */
-  steps(limit = 200) { return {past: this.past.slice(-limit), future: this.future.slice(-limit)}; }
+  steps(limit = 200) {
+    if (!Number.isInteger(limit) || limit < 0) throw new RangeError('limit must be a non-negative integer');
+    return limit === 0 ? {past: [], future: []} : {past: this.past.slice(-limit), future: this.future.slice(-limit)};
+  }
   /** Restore saved steps; steps that fail `valid([values, notes])` drop the whole history. */
   restore({past, future}, valid) {
     const ok = list => Array.isArray(list) && list.every(step => Array.isArray(step) && step.length === 2 && valid(step));
